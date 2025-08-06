@@ -1,0 +1,21 @@
+# REPUBLIC OF LIBERIA
+
+MINISTRY OF LABOR
+
+REVISED REGULATION -
+NO. /7 |
+CONCERNING EMPLOYMENT/
+WORK PERMITS
+
+2025
+
+August------- 2025
+
+MINISTRY OF LABOR
+REPUBLIC OF LIBERIA
+REVISED REGULATION NO. /7
+2025
+
+Regulation concerning Employment Permits
+
+The Ministry of Labour, according to Chapter 7, Section 7.1 and Chapter 45,
