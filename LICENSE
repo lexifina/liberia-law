@@ -22,6 +22,12 @@ agencies; none publishes terms of use for them, and they are official texts repr
 FAOLEX (faolex.fao.org), the FAO legal database: copies reproduced with credit to FAOLEX under FAO's terms
 (non-commercial reuse with acknowledgement); each such commit carries `Source-status: secondary copy (FAOLEX ...)`.
 
+Since 2026-12-05 also: PDFs of the Senate (senate.gov.lr), the Legislature (legislature.gov.lr), the Executive Mansion and the Ministry of Justice read as Internet Archive copies (web.archive.org), and FAOLEX PDFs read as Internet Archive copies; the Ministry of Commerce and Industry, the Ministry of Transport, the Ministry of Youth and Sports and the Liberia Anti-Corruption Commission. Official texts reproduced with attribution; FAOLEX copies with credit to FAOLEX. Texts marked `Text-source: text by OCR` were read by Lexifina's OCR from scans; OCR errors are not corrected.
+
+Since 2026-12-05 also: PDFs of the Senate (senate.gov.lr), the Legislature (legislature.gov.lr), the Executive Mansion and the Ministry of Justice read as Internet Archive copies (web.archive.org), and FAOLEX PDFs read as Internet Archive copies; the Ministry of Commerce and Industry, the Ministry of Transport, the Ministry of Youth and Sports and the Liberia Anti-Corruption Commission. Official texts reproduced with attribution; FAOLEX copies with credit to FAOLEX. Texts marked `Text-source: text by OCR` were read by Lexifina's OCR from scans; OCR errors are not corrected.
+
+Since 2026-12-05 also: PDFs of the Senate (senate.gov.lr), the Legislature (legislature.gov.lr), the Executive Mansion and the Ministry of Justice read as Internet Archive copies (web.archive.org), and FAOLEX PDFs read as Internet Archive copies; the Ministry of Commerce and Industry, the Ministry of Transport, the Ministry of Youth and Sports and the Liberia Anti-Corruption Commission. Official texts reproduced with attribution; FAOLEX copies with credit to FAOLEX. Texts marked `Text-source: text by OCR` were read by Lexifina's OCR from scans; OCR errors are not corrected.
+
 Changes made by Lexifina: each text was converted to one Markdown file per provision, one paragraph or item per line;
 spacing, quotes and dashes were normalised; tables of contents were left out; LiberLII's dated editorial notes were
 moved from the text into the commit messages; and the versions were arranged as git commits credited to the laws
