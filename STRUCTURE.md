@@ -26,6 +26,10 @@ in this repository is the day we downloaded anything; a document whose day its s
 
 The Constitution, the Penal Law, the Associations Law, the Commercial Code and the Freedom of Information Act come
 from LiberLII pages read as Internet Archive copies (see REPRODUCE.md). Later additions are the PDFs Liberian
-government agencies publish (the Liberia Land Authority's laws repository, the Executive Mansion, the Central Bank,
-the Liberia Revenue Authority, the Judiciary, regulators' and ministries' sites) and FAOLEX copies, read from the
-PDF's own text layer: no OCR of ours. A copy that is not the issuer's own publication is tagged `Source-status`.
+government agencies publish (the Liberia Land Authority's laws repository, the Executive Mansion, the Senate, the
+Legislature, the Central Bank, the Liberia Revenue Authority, the Judiciary, regulators' and ministries' sites),
+live or as Internet Archive copies of pages those sites no longer serve, and FAOLEX copies. The text is the PDF's
+own text layer; for a scan without a usable one it is our own OCR (Tesseract 5.4, English), said in the commit's
+`Text-source:` trailer and the folder's README, with OCR errors left as read; an OCR text below a 90% share of
+known words, or with a run of garbage, is held. A copy that is not the issuer's own publication is tagged
+`Source-status`.
