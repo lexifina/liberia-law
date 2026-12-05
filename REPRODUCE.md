@@ -128,3 +128,27 @@ Held: scans (most Liberia Revenue Authority customs regulations and Executive Or
 that cite later years (consolidated texts), reprints printed years after the year in their title, drafts, and
 second copies of the same Act. Ten texts from the first automatic pass were withdrawn by one `Kind: correction`
 commit for these reasons.
+
+## Fleet pass (2026-12-05)
+
+Built by `scripts/lrfleet` (lr_listing.py, lr_wpmedia.py, lr_fetch.py, ia_worker.py, lr_ocr.py, lr_rec.py, lr_rebuild.py) and rebuilt in date order: every earlier commit is kept with its text, message and dates, except the ten texts the 11-27 correction withdrew (now simply absent) and the 11-27 rename (earlier commits write to the new paths directly).
+
+Sources added: the Executive Mansion's Executive Order, proclamation and joint-resolution listings and, as Internet Archive copies, its older `/doc/` files (Executive Orders from 2006 on); the Senate's document list (Internet Archive copies; the live site is a placeholder); the Legislature's site (dead; Internet Archive copies); the Central Bank, Ministry of Commerce, Ministry of Transport, Anti-Corruption Commission and Ministry of Youth and Sports document listings; WordPress media lists of agencies; FAOLEX PDFs as Internet Archive copies (faolex.fao.org itself is behind a Cloudflare challenge and was not fetched). The Internet Archive was read at one request every 15 seconds.
+
+Added: 51 texts (12 acts, 4 codes, 10 executive-orders, 25 regulations); 27 of them read by OCR (Tesseract 5.4, English, tessdata_best) from scans with no usable text layer, 6 from Internet Archive copies. A publisher text layer that reads as a poor OCR of its own (under 85% known words) is replaced by ours.
+
+Dating, in addition to the rules above: `publication-in-gazette` ("shall take effect upon publication in the Official Gazette" with the date of the Gazette issue printed on it); "takes immediate effect" with the one signing day the text gives (`signature-date`). Executive Orders whose signing day is handwritten and not legible are held; so are texts that take effect on publication with no printed publication day.
+
+Held (297 documents): 110 no effective-date clause and no issuing day; 95 scan not yet read by OCR; 37 no legible signing or approval day; 29 takes effect on publication but no printed publication day; 13 OCR text failed the quality gate; 5 other; 4 a consolidated or amended copy (cites later years); 2 a reprint printed years after its title year; 2 more than one signing day. The held list is kept with the fleet's work files, not in this repository.
+
+## Fleet pass (2026-12-05)
+
+Built by `scripts/lrfleet` (lr_listing.py, lr_wpmedia.py, lr_fetch.py, ia_worker.py, lr_ocr.py, lr_rec.py, lr_rebuild.py) and rebuilt in date order: every earlier commit is kept with its text, message and dates, except the ten texts the 11-27 correction withdrew (now simply absent) and the 11-27 rename (earlier commits write to the new paths directly).
+
+Sources added: the Executive Mansion's Executive Order, proclamation and joint-resolution listings and, as Internet Archive copies, its older `/doc/` files (Executive Orders from 2006 on); the Senate's document list (Internet Archive copies; the live site is a placeholder); the Legislature's site (dead; Internet Archive copies); the Central Bank, Ministry of Commerce, Ministry of Transport, Anti-Corruption Commission and Ministry of Youth and Sports document listings; WordPress media lists of agencies; FAOLEX PDFs as Internet Archive copies (faolex.fao.org itself is behind a Cloudflare challenge and was not fetched). The Internet Archive was read at one request every 15 seconds.
+
+Added: 78 texts (23 acts, 4 codes, 14 executive-orders, 37 regulations); 49 of them read by OCR (Tesseract 5.4, English, tessdata_best) from scans with no usable text layer, 14 from Internet Archive copies. A publisher text layer that reads as a poor OCR of its own (under 85% known words) is replaced by ours.
+
+Dating, in addition to the rules above: `publication-in-gazette` ("shall take effect upon publication in the Official Gazette" with the date of the Gazette issue printed on it); "takes immediate effect" with the one signing day the text gives (`signature-date`). Executive Orders whose signing day is handwritten and not legible are held; so are texts that take effect on publication with no printed publication day.
+
+Held (366 documents): 151 no effective-date clause and no issuing day; 63 other; 62 no legible signing or approval day; 41 takes effect on publication but no printed publication day; 19 OCR text failed the quality gate; 18 scan not yet read by OCR; 6 a consolidated or amended copy (cites later years); 3 a reprint printed years after its title year; 3 more than one signing day. The held list is kept with the fleet's work files, not in this repository.
