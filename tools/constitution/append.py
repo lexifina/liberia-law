@@ -2,6 +2,11 @@
 of 23 August 2011, to the liberia-law repository (append-only: new commits on top of main; nothing is rewritten).
 
     python -X utf8 tools/constitution/append.py --repo DIR [--pdf FILE] [--dry-run]
+    python -X utf8 tools/constitution/append.py --repo DIR [--pdf FILE] --note-83b
+
+The second form (a checked-out constitution/ is needed) checks that the official print still reads "All Except for
+President and Vice President" in Article 83(b), writes the editorial note NOTE_83B to constitution/notes.json, adds
+one line to constitution/README.md and commits that (Kind: documentation). The text of art-083.md is not changed.
 
 DIR is a clone of lexifina/liberia-law whose HEAD is origin/main (a blob-less clone with no checkout is enough).
 
@@ -170,16 +175,63 @@ def commit(repo: Path, parent: str, files: dict[str, bytes], message: str, autho
                'commit-tree', tree, '-p', parent, '-F', '-', data=message.encode('utf-8'), env=env)
 
 
+NOTE_83B = {'status': [], 'notes': [{
+    'provision': 'Article 83(b)',
+    'note': ('The official print (Constitution codified by the Department of Codification, Ministry of Justice, '
+             'published by the National Elections Commission with the New Elections Law, 2014 and 2016 editions) '
+             'reads "All Except for President and Vice President, all elections of public officers ...". The '
+             'leading "All" is left over from the wording before the referendum of 23 August 2011 ("All elections '
+             'of public officers shall be determined by an absolute majority ...", quoted in the same print\'s '
+             'footnote). It is kept here as printed: no official text without it was found.'),
+    'source': ORIGINAL_URL}]}
+README_83B = 'Editorial note on the wording of Article 83(b) as officially printed: [notes.json](notes.json).'
+
+
+def note_83b(repo: Path, data: bytes) -> None:
+    text = ws(pdf_text(data))
+    for s in ('All Except for President and Vice President, all elections of public officers',
+              'National Referendum, 23 August 2011, amended Article 83(b)'):
+        if s not in text:
+            sys.exit('not in the official print: ' + s)
+    if 'All Except for President' not in (repo / 'constitution' / 'art-083.md').read_text(encoding='utf-8'):
+        sys.exit('art-083.md no longer holds the printed wording')
+    import json
+    (repo / 'constitution' / 'notes.json').write_bytes(
+        (json.dumps(NOTE_83B, ensure_ascii=False, indent=1) + '\n').encode('utf-8'))
+    readme = repo / 'constitution' / 'README.md'
+    body = readme.read_bytes().decode('utf-8').replace('\r\n', '\n')
+    if README_83B not in body:
+        readme.write_bytes((body.rstrip('\n') + '\n\n' + README_83B + '\n').encode('utf-8'))
+    git(repo, 'add', '--sparse', 'constitution/notes.json', 'constitution/README.md', 'tools/constitution/append.py')
+    now = '@%d +0000' % max(int(time.time()), int(git(repo, 'log', '-1', '--format=%ct')) + 1)
+    env = dict(os.environ, GIT_AUTHOR_NAME='Lexifina', GIT_AUTHOR_EMAIL='liberia-law@lexifina.com',
+               GIT_AUTHOR_DATE=now, GIT_COMMITTER_DATE=now)
+    msg = ('constitution/notes.json: Article 83(b) as officially printed ("All Except ...")\n\n'
+           'Correction review of art-083.md: the official codified print reads "All Except for President and Vice\n'
+           'President, all elections ..."; the leading "All" is left over from the pre-2011 wording. No official\n'
+           'text without it was found, so the article keeps the printed wording and the point is recorded in\n'
+           'constitution/notes.json.\n\n'
+           'In-force: 2011-08-23\nSource: ' + ORIGINAL_URL + '\nSource-capture: ' + SOURCE + '\nKind: documentation\n')
+    git(repo, '-c', 'user.name=Lexifina', '-c', 'user.email=liberia-law@lexifina.com', 'commit', '-q', '-m', msg,
+        env=env)
+    print(git(repo, 'rev-parse', 'HEAD'))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--repo', required=True, type=Path)
     ap.add_argument('--pdf', type=Path, help='a local copy of the source PDF (else it is downloaded)')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--note-83b', action='store_true')
     a = ap.parse_args()
     repo = a.repo.resolve()
 
     data = a.pdf.read_bytes() if a.pdf else fetch(SOURCE)
     digest = hashlib.sha256(data).hexdigest()
+    if a.note_83b:
+        if digest != SHA256:
+            sys.exit('sha256 ' + digest)
+        return note_83b(repo, data)
     if digest != SHA256:
         raise SystemExit(f'source sha256 {digest} != {SHA256}')
     text = pdf_text(data)
