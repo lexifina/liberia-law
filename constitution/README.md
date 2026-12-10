@@ -130,3 +130,5 @@ four propositions ratified), in force 2011-08-23. Every other file is the 1986 t
 - Not applied, because not ratified: Propositions 1 to 3 of 2011 (Arts. 52(c), 72(b), 83(a)) and all eight
   propositions of the referendum of 8 December 2020.
 - Rebuilt by `tools/constitution/append.py`.
+
+Editorial note on the wording of Article 83(b) as officially printed: [notes.json](notes.json).
