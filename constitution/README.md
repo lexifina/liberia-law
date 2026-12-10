@@ -1,6 +1,6 @@
 # Constitution of the Republic of Liberia (1986)
 
-Const. · 1 versions, from 1986-01-06 (latest in force: 1986-01-06) · <http://www.liberlii.org/lr/legis/const/col1986235/>
+Const. · 2 versions, from 1986-01-06 (latest in force: 2011-08-23) · <http://www.liberlii.org/lr/legis/const/col1986235/>
 
 | Provision | File | Changes | Last changed |
 | --- | --- | ---: | --- |
@@ -86,7 +86,7 @@ Const. · 1 versions, from 1986-01-06 (latest in force: 1986-01-06) · <http://w
 | Art. 80 | [art-080.md](art-080.md) | 0 |  |
 | Art. 81 | [art-081.md](art-081.md) | 0 |  |
 | Art. 82 | [art-082.md](art-082.md) | 0 |  |
-| Art. 83 | [art-083.md](art-083.md) | 0 |  |
+| Art. 83 | [art-083.md](art-083.md) | 1 | 2011-08-23 |
 | Art. 84 | [art-084.md](art-084.md) | 0 |  |
 | Art. 85 | [art-085.md](art-085.md) | 0 |  |
 | Art. 86 | [art-086.md](art-086.md) | 0 |  |
@@ -116,3 +116,17 @@ Const. · 1 versions, from 1986-01-06 (latest in force: 1986-01-06) · <http://w
 | Preamble | [preamble.md](preamble.md) | 0 |  |
 | Schedule | [schedule.md](schedule.md) | 0 |  |
 | Signatories | [signatories.md](signatories.md) | 0 |  |
+
+## Amendments
+
+Art. 83(b) is the text as amended by the national referendum of 23 August 2011 (Proposition 4, the only one of the
+four propositions ratified), in force 2011-08-23. Every other file is the 1986 text.
+
+- Source: the Constitution as codified by the Department of Codification, Ministry of Justice, and published by the
+  National Elections Commission with the New Elections Law (2016), <http://www.necliberia.org/doc_download/Final%20Amended%20Elections%20Law.pdf>, read on 2026-12-10 from the
+  Internet Archive capture <https://web.archive.org/web/20170713005259id_/http://www.necliberia.org/doc_download/Final%20Amended%20Elections%20Law.pdf>.
+- sha256 of that PDF: `934935fbdeb98c72dbeb61c0307ab683d150916896906e6b1385a30f67478917` (926,757 bytes).
+- The printed paragraph opens "All Except for President and Vice President, ..."; it is kept as printed.
+- Not applied, because not ratified: Propositions 1 to 3 of 2011 (Arts. 52(c), 72(b), 83(a)) and all eight
+  propositions of the referendum of 8 December 2020.
+- Rebuilt by `tools/constitution/append.py`.
